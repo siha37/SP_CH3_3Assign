@@ -31,6 +31,9 @@ protected:
 	UPROPERTY(EditAnywhere,Blueprintable,Category = "Move")
 	float MaxRange;
 
+	FTimerHandle TimerHandle;
+	float TimeRate = 0.016f;
+
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
 
@@ -40,4 +43,5 @@ public:
 	virtual void Tick(float DeltaTime) override;
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
 
+	void MoveActor();
 };
