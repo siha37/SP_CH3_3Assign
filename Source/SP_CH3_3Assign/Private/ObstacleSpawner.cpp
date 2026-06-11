@@ -31,7 +31,7 @@ void AObstacleSpawner::SpawnAllActors()
 	if (!World) return;
 
 	// 스폰할 위치와 회전값 설정
-	FVector SpawnLocation = GetActorLocation();
+	FVector SpawnLocation = GetRandomPointInCircle(GetActorLocation(),SpawnRadian);
 	FRotator SpawnRotation = GetActorRotation();
 	
 	// 배열 순회
@@ -49,8 +49,19 @@ void AObstacleSpawner::SpawnAllActors()
 			if (SpawnedActor)
 			{
 				UE_LOG(LogTemp, Log, TEXT("성공적으로 스폰됨: %s"), *SpawnedActor->GetName());
-				SpawnLocation.X += 200.0f; 
+				SpawnLocation = GetRandomPointInCircle(GetActorLocation(),SpawnRadian);
 			}
 		}
 	}
+}
+
+FVector AObstacleSpawner::GetRandomPointInCircle(FVector Origin, float Radius)
+{
+	float RandomRadius = Radius * FMath::Sqrt(FMath::FRand());
+	float RandomAngle = FMath::FRand() * 2.0f * PI;
+	
+	float OffsetX = RandomRadius * FMath::Cos(RandomAngle);
+	float OffsetY = RandomRadius * FMath::Sin(RandomAngle);
+
+	return Origin + FVector(OffsetX, OffsetY, 0.0f);
 }

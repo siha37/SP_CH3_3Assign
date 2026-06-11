@@ -22,8 +22,11 @@ protected:
 	UPROPERTY(EditAnywhere,BlueprintReadWrite, Category = "Spawning")
 	//AActor의 하위 클래스만 가능하도록 TSubclassOf로 안정성을 추가
 	TArray<TSubclassOf<AActor>> SpawnActors;
+	UPROPERTY(EditAnywhere,BlueprintReadWrite, Category = "Spawning")
+	float SpawnRadian = 200.f;
 	
 	void SpawnAllActors();
+	FVector GetRandomPointInCircle(FVector Origin, float Radius);
 
 public:	
 	// Called every frame

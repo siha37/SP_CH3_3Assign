@@ -40,10 +40,9 @@ void AObstacle_Type3::SetupPlayerInputComponent(UInputComponent* PlayerInputComp
 
 void AObstacle_Type3::SetOnOff()
 {
-	// Collison 은 삼
 	StaticMesh->SetVisibility(!StaticMesh->IsVisible());
 	TimeRate = FMath::RandRange(MinTimeRate,MaxTimeRate);
-	
+	UE_LOG(LogTemp,Display,TEXT("Time Rate: %f"),TimeRate);
 	GetWorld()->GetTimerManager().SetTimer(TimerHandle,this,&AObstacle_Type3::SetOnOff,TimeRate,false);
 }
 
